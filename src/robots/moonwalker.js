@@ -4,7 +4,7 @@ import * as THREE from 'three';
 // Settings
 // ---------------------------------------------------------------
 
-const MODEL_PATH = './models/Moonwalker.glb'; // Relative to index.html.
+const MODEL_PATH = '../assets/models/Moonwalker.glb'; // Relative to index.html.
 const LEG_NAMES = ['Leg_FR', 'Leg_FL', 'Leg_BR', 'Leg_BL'];
 
 const LAP_DURATION = 30;  // Duration of one full lap, in seconds.

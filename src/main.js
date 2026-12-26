@@ -5,7 +5,7 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
 // Robots: one file per group member.
 import { createMoonwalker } from './robots/moonwalker.js';
-// import { createRocket } from './robots/rocket.js';
+import { createRocket } from './robots/rocket.js';
 
 // ---------------------------------------------------------------
 // Scene, camera and renderer
@@ -19,6 +19,7 @@ const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
 camera.position.set(6, 5, 8);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 viewport.appendChild(renderer.domElement);
 
@@ -32,7 +33,7 @@ controls.enableDamping = true;
 // ---------------------------------------------------------------
 
 // Load a 360-degree image for the sky, reflections and ambient light.
-new RGBELoader().load('./models/Space_01.hdr', (texture) => {
+new RGBELoader().load('../assets/models/Space_01.hdr', (texture) => {
   texture.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = texture;
   scene.background = texture;
@@ -46,7 +47,7 @@ scene.add(light);
 // One loader is shared by the ground and all robots.
 const loader = new GLTFLoader();
 
-loader.load('./models/Ground.glb', (gltf) => {
+loader.load('../assets/models/Ground.glb', (gltf) => {
   scene.add(gltf.scene);
 }, undefined, (error) => console.error('Ground loading failed:', error));
 
@@ -57,7 +58,7 @@ loader.load('./models/Ground.glb', (gltf) => {
 // Every robot in this list is updated once per frame.
 const robots = [
   createMoonwalker(scene, loader),
-  // createRocket(scene, loader),
+  createRocket(scene, loader),
 ];
 
 // ---------------------------------------------------------------
