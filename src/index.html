@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CENG 315 - Assignment 5-6</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 12px; background: #f2f2f2; }
+    #viewport { flex: 1; min-height: 0; }
+    canvas { display: block; }
+  </style>
+  <script type="importmap">
+    {"imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }}
+  </script>
+</head>
+<body>
+  <header><strong>CENG 315 - Assignment 5-6</strong><br>Group members: Amirhossein Saebi 24050141029 - Yiğit Delikan 24050111038<br><small>Drag: orbit | Scroll: zoom | C: center camera | A: start/stop camera tour</small></header>
+  <div id="viewport"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
