@@ -90,6 +90,12 @@ window.addEventListener('keydown', (event) => {
   if (event.key.toLowerCase() === 't') {
     rocket.moveRocketTest();
   }
+  if (event.key.toLowerCase() === 'j') {
+    rocket.parkRocket();
+  }
+  if (event.key.toLowerCase() === 'h') {
+    rocket.resumeRocket();
+  }
   if (event.key.toLowerCase() === 'c') {
     stopTour();
     controls.reset();
