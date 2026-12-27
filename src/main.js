@@ -57,7 +57,7 @@ loader.load('../assets/models/Ground.glb', (gltf) => {
 
 // Every robot in this list is updated once per frame.
 const moonwalker = createMoonwalker(scene, loader);
-const rocket = createRocket(scene, loader);
+const rocket = createRocket(scene, loader, moonwalker);
 const robots = [
   moonwalker,
   rocket,
