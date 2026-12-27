@@ -56,9 +56,11 @@ loader.load('../assets/models/Ground.glb', (gltf) => {
 // ---------------------------------------------------------------
 
 // Every robot in this list is updated once per frame.
+const moonwalker = createMoonwalker(scene, loader);
+const rocket = createRocket(scene, loader);
 const robots = [
-  createMoonwalker(scene, loader),
-  createRocket(scene, loader),
+  moonwalker,
+  rocket,
 ];
 
 // ---------------------------------------------------------------
@@ -85,6 +87,9 @@ function stopTour() {
 
 window.addEventListener('keydown', (event) => {
   if (event.repeat) return;
+  if (event.key.toLowerCase() === 't') {
+    rocket.moveRocketTest();
+  }
   if (event.key.toLowerCase() === 'c') {
     stopTour();
     controls.reset();
