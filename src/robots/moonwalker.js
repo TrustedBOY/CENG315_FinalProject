@@ -1,37 +1,34 @@
 import * as THREE from 'three';
 
-// ---------------------------------------------------------------
-// Settings
-// ---------------------------------------------------------------
-
-const MODEL_PATH = '../assets/models/Moonwalker.glb'; // Relative to index.html.
+const MODEL_PATH = '../assets/models/Moonwalker.glb';
 const LEG_NAMES = ['Leg_FR', 'Leg_FL', 'Leg_BR', 'Leg_BL'];
 
-const LAP_DURATION = 30;  // Duration of one full lap, in seconds.
-const STEP_SPEED = 4;     // How quickly the legs move.
-const SWING_ANGLE = 0.3;  // Forward and backward movement, in radians.
-const LIFT_ANGLE = 0.25;  // Upward movement, in radians.
+const LAP_DURATION = 30;
+const STEP_SPEED = 4;
+const SWING_ANGLE = 0.3;
+const LIFT_ANGLE = 0.25;
 
-/**
- * Creates the Moonwalker, which walks around a circular path.
- * @param {THREE.Scene} scene - Scene that the robot is added to.
- * @param {GLTFLoader} loader - Shared model loader.
- * @returns {object} Controller with update and getPosition.
- */
+// Creates the Moonwalker, which walks around a circular path.
 export function createMoonwalker(scene, loader) {
+
   // Closed Catmull-Rom spline through four points around the center.
   const walkPath = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(4, 0, 0),
+    new THREE.Vector3(5, 0, 0),
     new THREE.Vector3(0, 0, 4),
     new THREE.Vector3(-4, 0, 0),
     new THREE.Vector3(0, 0, -4)
   ], true);
 
-  const legs = {};      // Each leg and its resting pose.
-  let model = null;     // Stays null until the file has loaded.
-  let progress = 0;     // Position on the path, from 0 to 1.
-  let walkTime = 0;     // Total time spent walking, in seconds.
-  let walking = true;   // Controls whether the robot is moving.
+  const legs = {};
+  let model = null;
+  let progress = 0;
+  let walkTime = 0;
+  let walking = true;
+  let speed = 1;
+  let signaling = false;
+  let signalTime = 0;
+  let antenna = null;
+  let antennaRest = null;
 
   loader.load(MODEL_PATH, (gltf) => {
     model = gltf.scene;
@@ -42,11 +39,19 @@ export function createMoonwalker(scene, loader) {
       const object = model.getObjectByName(name);
       legs[name] = { object, rest: object.quaternion.clone() };
     }
+
+    // Store the antenna with its resting pose.
+    antenna = model.getObjectByName('Antenna');
+    if (antenna) {
+      antennaRest = antenna.quaternion.clone();
+    } else {
+      console.warn('Moonwalker: no object named "Antenna" in the model.');
+    }
   }, undefined, (error) => console.error('Moonwalker loading failed:', error));
 
   /**
    * Moves the robot along the path and turns it to face forward.
-   * @param {number} delta - Time since the last frame, in seconds.
+   * @param delta - Time since the last frame, in seconds.
    */
   function updateWalk(delta) {
     // Advance along the path and return to 0 after each lap.
@@ -62,9 +67,9 @@ export function createMoonwalker(scene, loader) {
 
   /**
    * Moves one leg through its step cycle.
-   * @param {string} name - Name of the leg in Blender.
-   * @param {number} offset - Shifts the cycle: 0 or Math.PI.
-   * @param {number} swingSign - Swing direction: 1 or -1.
+   * @param name - Name of the leg in Blender.
+   * @param offset - Shifts the cycle: 0 or Math.PI.
+   * @param swingSign - Swing direction: 1 or -1.
    */
   function moveLeg(name, offset, swingSign) {
     const { object, rest } = legs[name];
@@ -80,30 +85,57 @@ export function createMoonwalker(scene, loader) {
 
   /**
    * Updates all four legs.
-   * @param {number} delta - Time since the last frame, in seconds.
+   * @param delta - Time since the last frame, in seconds.
    */
   function updateLegs(delta) {
     walkTime += delta;
 
-    // Diagonal pair 1
     moveLeg('Leg_FR', 0, -1);
     moveLeg('Leg_BL', 0, 1);
 
-    // Diagonal pair 2: half a cycle later
     moveLeg('Leg_FL', Math.PI, 1);
     moveLeg('Leg_BR', Math.PI, -1);
   }
 
+  /**
+   * Sways the antenna while the robot is signaling.
+   * @param delta - Time since the last frame, in seconds.
+   */
+  function updateAntenna(delta) {
+    if (!antenna) return;
+
+    antenna.quaternion.copy(antennaRest);
+    if (!signaling) return;
+
+    signalTime += delta;
+    antenna.rotateX(Math.sin(signalTime * 5) * 0.3);
+  }
+
   return {
-    /** Return the model's world position, or null until it has loaded. */
-    getPosition(target) {
-      return model ? model.getWorldPosition(target) : null;
+    /**
+    * Returns the robot's current position on its path.
+    * @param target - Optional vector to store the result in.
+    * @returns Current position.
+    */
+    getPosition(target = new THREE.Vector3()) {
+      return walkPath.getPointAt(progress, target);
     },
+
+    toggleWalking() { walking = !walking; },
+    changeSpeed() { speed = speed === 1 ? 2 : 1; },
+    toggleSignal() { signaling = !signaling; },
+
     update(delta) {
-      // Skip if the model is still loading or the robot is stopped.
-      if (!model || !walking) return;
-      updateWalk(delta);
-      updateLegs(delta);
+      if (!model) return;
+
+      // Speed affects the path and legs equally, so the steps still match.
+      if (walking) {
+        updateWalk(delta * speed);
+        updateLegs(delta * speed);
+      }
+
+      // The antenna works even when the robot is standing still.
+      updateAntenna(delta);
     }
   };
 }
