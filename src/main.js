@@ -41,10 +41,7 @@ const skyPaths = [
 const skies = [];
 let currentSky = 0;
 
-/**
- * Shows one sky and uses it for reflections.
- * @param {number} index - Position of the sky in the array.
- */
+//Shows one sky and uses it for reflections.
 function applySky(index) {
   // Keep the current sky if the new one has not loaded yet.
   if (!skies[index]) return;

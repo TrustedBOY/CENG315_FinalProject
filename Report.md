@@ -5,7 +5,7 @@ We separated the robots' animation code from the main script so that each studen
 
 ## Creation of Blender Objects
 
-### Rocket.glb
+### Rocket.glb (Yiğit)
 
 1) We used simple geometric shapes to build the rocket body. The legs were more difficult: We tried a Mirror modifier, but mirroring the leg across multiple axes did not work as We intended, so we modeled one leg separately, duplicated it, and joined the copies to the body.
 2) We poked some faces, including those at the bottom of the rocket, and used loop cuts to make the glass panels. These changes gave the rocket body its final geometry.
@@ -14,7 +14,7 @@ We separated the robots' animation code from the main script so that each studen
 5) We used different textures for the rocket fuel, body, tip, and legs. we also textured the antenna, although we did not mark seams on it.
 6) We adjusted the antenna texture and its bump and displacement settings, then made the final geometry changes. The screenshot shows the model with three lights in the Blender scene.
 
-### Moonwalker.glb
+### Moonwalker.glb (Amir)
 
 1) We used simple shapes to build the body, head, antenna, and one leg made of an upper part, a round knee, and a pointed lower part. At first these were only separate objects in a collection, so they did not move together.
 2) We set the origin of the upper leg at the hip and the origin of the knee at its center, then parented the parts in the order body, upper leg, knee, and lower leg. This lets each leg swing from the hip and bend at the knee.
@@ -22,7 +22,7 @@ We separated the robots' animation code from the main script so that each studen
 4) We exported the model and imported it again as a test. The knees and lower legs were stretched because of non-uniform scale, so we applied the scale to all parts and exported it again.
 5) We unwrapped the body and used image textures with color, roughness, and normal maps: rusty metal for the body, onyx for the head, and metal for the legs. We also added my initials, A.S., to the head.
 
-### Ground.glb
+### Ground.glb (Amir)
 
 1) We started with a plane and added a circle as a guide for the Moonwalker's path. The plane was smaller than the circle, so we resized it to 30 x 30 meters and applied the scale.
 2) We subdivided the plane to get enough geometry, then used proportional editing to shape the craters and hills. We kept the walking path flat because the Moonwalker moves at a fixed height.
