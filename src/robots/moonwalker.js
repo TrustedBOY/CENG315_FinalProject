@@ -16,7 +16,7 @@ const LIFT_ANGLE = 0.25;  // Upward movement, in radians.
  * Creates the Moonwalker, which walks around a circular path.
  * @param {THREE.Scene} scene - Scene that the robot is added to.
  * @param {GLTFLoader} loader - Shared model loader.
- * @returns {{ update: function(number): void }} Object updated every frame.
+ * @returns {object} Controller with update and getPosition.
  */
 export function createMoonwalker(scene, loader) {
   // Closed Catmull-Rom spline through four points around the center.
@@ -95,6 +95,10 @@ export function createMoonwalker(scene, loader) {
   }
 
   return {
+    /** Return the model's world position, or null until it has loaded. */
+    getPosition(target) {
+      return model ? model.getWorldPosition(target) : null;
+    },
     update(delta) {
       // Skip if the model is still loading or the robot is stopped.
       if (!model || !walking) return;
