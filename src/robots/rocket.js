@@ -297,6 +297,7 @@ export function createRocket(scene, loader, moonwalker) {
     moveRocketTest,
     parkRocket,
     resumeRocket,
+    
     /**
      * Runs once per frame.
      * @param {number} delta - Time since the last frame, in seconds.
