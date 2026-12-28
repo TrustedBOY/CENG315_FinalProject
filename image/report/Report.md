@@ -1,7 +1,8 @@
 # Topic: Space Exploration
-### Students: Yiğit Delikan (24050111038), Amir Hossein Saebi
 
-We separated the robots' animation code from the main script so that each student could work on a different part. `rocket.js` controls the Rocket, while `moonwalker.js` controls the Moonwalker; the Rocket also uses the Moonwalker's position to orient its body and antenna. A night sky and Moon-like ground complete the scene.
+### Students: Yiğit Delikan (24050111038), Amirhossein Saebi 24050141029
+
+We separated the robots' animation code from the main script so that each student could work on a different part. `rocket.js` controls the Rocket, while `moonwalker.js` controls the Moonwalker; the Rocket also uses the Moonwalker's position to orient its body and antenna. A night sky and Moon-like ground complete the scene. To run the project, start a local server with `python3 -m http.server 8000`, then open `http://localhost:8000` in your browser. Approximately 16-20 hours spent in total from creation of models to deployment in 3JS..
 
 ## Creation of Blender Objects
 
@@ -41,7 +42,7 @@ We separated the robots' animation code from the main script so that each studen
 
 1) We use `createRocket` to load and prepare the model and expose its controls; `moveRocketTrailPart` creates a Catmull–Rom spline from given points, `moveRocketTest` supplies a repeating test loop, and `trailProgress`, `placeOnTrail`, and `update` advance the model along that loop each frame.
 2) We use `bodyOrientationAt` to build an orientation with the nose along the trail tangent and the antenna side toward the Moonwalker; `faceRocketBodyToMoonwalker` applies it to the body, `faceAntennaToMoonwalker` aims the antenna separately, and `orientRocketAndAntenna` calls both.
-3) We use `parkRocket` and `resumeRocket` to start landing and takeoff at the saved trail position; `groundHeightAtCurrentPosition` and `applyParkedPose` handle the ground position, while `quadraticEaseInOut`, `advancePhase`, and `updateTransition` control the vertical motion and rotation between states.  
+3) We use `parkRocket` and `resumeRocket` to start landing and takeoff at the saved trail position; `groundHeightAtCurrentPosition` and `applyParkedPose` handle the ground position, while `quadraticEaseInOut`, `advancePhase`, and `updateTransition` control the vertical motion and rotation between states.
 
 ### moonwalker.js
 
@@ -49,3 +50,9 @@ We separated the robots' animation code from the main script so that each studen
 2) We use `updateWalk` to advance the model along the spline and turn it toward a point slightly ahead; a 90-degree correction is applied because the model's front does not match the axis used by `lookAt`.
 3) We use `moveLeg` to rotate one leg from its resting pose, with a sine wave for the swing and a lift only during the forward half of the step; `updateLegs` moves the diagonal pairs half a cycle apart to create the walk.
 4) We use `toggleWalking` to start or stop the robot, `changeSpeed` to switch between normal and double speed for both the path and the legs, and `toggleSignal` to turn on the antenna movement, which `updateAntenna` animates even when the robot is standing still.
+
+![1798488885037](image/report/1798488885037.png)
+
+![1798488969465](image/report/1798488969465.png)
+
+![1798489039369](image/report/1798489039369.png)
